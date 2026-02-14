@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 14 февраля ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffe6e6 0%, #ffd9d9 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ===== ПЛАВАЮЩИЕ СЕРДЕЧКИ ===== */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            user-select: none;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255, 100, 150, 0.3);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ===== ЭКРАНЫ ===== */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 550px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* ===== ЭКРАН 1: КОНВЕРТ ===== */
+        .envelope {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 40px 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(210, 70, 100, 0.2);
+            border: 2px solid white;
+            animation: fadeIn 1s;
+        }
+
+        .envelope h1 {
+            font-size: 64px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+            color: #8a3b4e;
+        }
+
+        .envelope h2 {
+            color: #8a3b4e;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .envelope p {
+            color: #b3576b;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        /* ===== ВИДЕО КОНТЕЙНЕР ===== */
+        .video-container {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 25px;
+            border-radius: 35px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(230, 80, 100, 0.15);
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 30px;
+        }
+
+        /* ===== ЭКРАН 2 ===== */
+        .photo-message-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(200, 80, 100, 0.2);
+            text-align: center;
+            border: none;
+            animation: slideUp 1s;
+        }
+
+        .personal-message {
+            min-height: 80px;
+            margin: 20px 0;
+            font-size: 24px;
+            color: #8a3b4e;
+            font-weight: 500;
+        }
+
+        .typing-text {
+            font-size: 26px;
+            font-style: italic;
+            border-right: 3px solid #ff99aa;
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            padding-right: 8px;
+        }
+
+
+/* ===== КНОПКИ ===== */
+        .btn {
+            background: #ffb3b3;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            color: #592c3a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(255, 100, 100, 0.2);
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            background: #ff9b9b;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 80, 80, 0.3);
+            border-color: white;
+        }
+
+        /* ===== ТВОЯ ОТКРЫТКА (ЭКРАН 3) ===== */
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 25px 40px -15px rgba(180, 60, 80, 0.25);
+            padding: 32px 24px 40px;
+            border: 1px solid rgba(255, 215, 215, 0.6);
+            text-align: center;
+            transition: all 0.2s ease;
+            animation: slideUp 1s;
+        
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            border-radius: 30px;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 15px 25px rgba(230, 80, 100, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            transition: 0.25s;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 35px rgba(220, 60, 80, 0.25);
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 24px;
+            background: #fef3f3;
+            display: block;
+        }
+
+        .placeholder-icon {
+            font-size: 64px;
+            color: #ffa5a5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            margin: 16px 0 8px;
+            color: #8a3b4e;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 5px rgba(255, 200, 200, 0.5);
+        }
+
+        .greeting {
+            font-size: 1.3rem;
+            color: #b3576b;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .message {
+            background: rgba(255, 240, 240, 0.7);
+            padding: 20px 18px;
+            border-radius: 28px;
+            margin: 24px 0 18px;
+            color: #592c3a;
+            font-size: 1.1rem;
+            line-height: 1.55;
+            border: 1px dashed #ffb6b6;
+            backdrop-filter: blur(4px);
+        }
+
+        .heart-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0 10px;
+            font-size: 32px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #9f4d5e;
+            border-top: 2px solid #ffd5d5;
+            padding-top: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            animation: confettiFall 3s linear forwards;
+            pointer-events: none;
+            z-index: 1000;
+            top: 0;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+
+@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @media (max-width: 450px) {
+            .photo-frame {
+                width: 160px;
+                height: 160px;
+            }
+            .video-container {
+                width: 160px;
+                height: 200px;
+            }
+            h1 { font-size: 1.8rem; }
+            .typing-text { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ФОН С ПОДНИМАЮЩИМИСЯ СЕРДЕЧКАМИ -->
+<div class="floating-hearts"></div>
+
+<!-- ЭКРАН 1: НАЧАЛО -->
+<div class="screen screen-1 active">
+    
+    <!-- СМАЙЛИК ПО ЦЕНТРУ -->
+    <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 20px;">
+        <span style="font-size: 64px; display: inline-block; animation: bounce 2s infinite;"></span>
+    </div>
+    
+    <div class="envelope">
+        <div class="envelope-content">
+            <h1>💌</h1>
+            <h2>У тебя открытка!</h2>
+            <p>нажми на конверт</p>
+            <button class="btn open-btn">Жми! >-<</button>
+        </div>
+    </div>
+</div>
+
+<!-- ЭКРАН 2: ВИДЕО И ТВОЙ ТЕКСТ -->
+<div class="screen screen-2">
+    <div style="display: flex; justify-content: center; width: 100%; margin-bottom: 20px;">
+        <span style="font-size: 32px; display: inline-block; animation: bounce 2s infinite;">(💕💖🌸) ( ° ʖ °)</span>
+    </div>
+    <div class="photo-message-card">
+        
+        <!-- ВИДЕО БЕЗ РАМКИ -->
+        <div class="video-container">
+            <video class="video-player" autoplay loop muted playsinline>
+                <source src="monkey.mp4" type="video/mp4">
+                Твой браузер не поддерживает видео 💔
+            </video>
+        </div>
+        
+        <div class="personal-message">
+            <p class="typing-text" id="typingMessage"></p>
+        </div>
+        <h2>хочешь глянуть?</h2>
+        <button class="btn next-btn">дыа😝</button>
+    </div>
+</div>
+
+<!-- ЭКРАН 3: ТВОЯ ОТКРЫТКА -->
+<div class="screen screen-3">
+    <div class="card">
+        <div class="photo-frame">
+            <img class="photo" 
+                 src="sticker.webp"  
+                 alt="Фото"
+                 onerror="this.onerror=null; this.style.display='none'; this.parentNode.innerHTML='<div class=\'placeholder-icon\'>📸❤️</div>';">
+        </div>
+
+        
+        <h1>С 14 Февраля!</h1>
+        
+        <div class="heart-row">
+            <span>❤️</span>
+            <span>💗</span>
+            <span>❤️</span>
+        </div>
+
+        <div class="message">
+            🌸 если весь мир встанет против тебя, <br>
+            🍓 у меня встанет на тебя❤️
+        </div>
+
+        <div class="signature">
+            это тебе:> <br> 
+             💐🌹🌸
+        </div>
+<!-- КНОПКА ДЛЯ КОНФЕТТИ -->
+<div style="margin-top: 20px;">
+    <button class="btn confetti-btn" id="confettiBtn">Жмякни</button>
+</div>
+        <button class="btn heart-button" id="heartBtn">🎉</button>
+    </div>
+   
+</div>
+<!-- ЭКРАН 4: КАК ПЕРВЫЙ (ПОСЛЕ 3) -->
+<div class="screen screen-4">
+    <div class="photo-message-card">
+       <div class="video-container">
+            <video class="video-player" autoplay loop muted playsinline>
+                <source src="sticker.webm" type="video/mp4">
+                Твой браузер не поддерживает видео 💔
+            </video>
+        </div>
+        <div class="envelope-content">
+            <h1>💕🌸💖</h1>
+            <h2>С днём валентина😜</h2>
+            <p>>-<</p>
+            <button class="btn back-from-4-btn">◀ Назад</button>
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ===== ЭЛЕМЕНТЫ =====
+    const screen1 = document.querySelector('.screen-1');
+    const screen2 = document.querySelector('.screen-2');
+    const screen3 = document.querySelector('.screen-3');
+    const openBtn = document.querySelector('.open-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    const smallElement = document.querySelector('small');
+    // ===== ЭКРАН 4 (как первый) =====
+const screen4 = document.querySelector('.screen-4');
+const backFrom4Btn = document.querySelector('.back-from-4-btn');
+
+// ===== КНОПКА ДЛЯ ПЕРЕХОДА НА 4 ЭКРАН =====
+// (например, добавим кнопку на 3 экране)
+const heartBtn = document.getElementById('heartBtn');
+if (heartBtn) {
+    heartBtn.addEventListener('click', function() {
+        screen3.classList.remove('active');
+        screen4.classList.add('active');
+        createConfetti(40);
+    });
+}
+
+// ===== НАЗАД ИЗ 4 ЭКРАНА =====
+if (backFrom4Btn) {
+    backFrom4Btn.addEventListener('click', function() {
+        screen4.classList.remove('active');
+        screen3.classList.add('active');
+    });
+}
+    
+    
+    // ===== ЗАПУСКАЕМ СЕРДЕЧКИ =====
+    createFloatingHearts(30);
+    
+    
+    // ===== ЭКРАН 1 → ЭКРАН 2 =====
+    if (openBtn) {
+        openBtn.addEventListener('click', function() {
+            screen1.classList.remove('active');
+            screen2.classList.add('active');
+            typeWriter('❤️❤️❤️', 100);
+            
+        });
+    }
+    
+    // ===== ЭКРАН 2 → ЭКРАН 3 =====
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+            screen2.classList.remove('active');
+            screen3.classList.add('active');
+        });
+    }
+    
+    // ===== КНОПКА СЕРДЕЧКО =====
+    if (heartBtn) {
+        heartBtn.addEventListener('click', function() {
+
+
+this.innerHTML = 'Тадаа!';
+            setTimeout(() => {
+                this.innerHTML = ':3';
+            }, 2000);
+            createConfetti(40);
+        });
+    }
+    // ===== КНОПКА ДЛЯ КОНФЕТТИ =====
+const confettiBtn = document.getElementById('confettiBtn');
+if (confettiBtn) {
+    confettiBtn.addEventListener('click', function() {
+        createConfetti(50); // 50 частиц конфетти
+        
+        // Анимация кнопки
+        this.innerHTML = '✨ Конфетти летят! ✨';
+        setTimeout(() => {
+            this.innerHTML = '🎉';
+        }, 1000);
+    });
+}
+    
+    
+    
+    // ===== ПЛАВАЮЩИЕ СЕРДЕЧКИ =====
+    function createFloatingHearts(count) {
+        const container = document.querySelector('.floating-hearts');
+        const hearts = ['💕', '💞','💖' ];
+        
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = Math.floor(Math.random() * 20 + 15) + 'px';
+                heart.style.animationDuration = Math.floor(Math.random() * 8 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.opacity = Math.random() * 0.1 + 0.2;
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 15000);
+            }, i * 200);
+        }
+        
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.floor(Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = Math.floor(Math.random() * 8 + 5) + 's';
+            heart.style.opacity = Math.random() * 0.1 + 0.2;
+            document.querySelector('.floating-hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 15000);
+        }, 1000);
+    }
+    
+    // ===== ПЕЧАТАЮЩИЙСЯ ТЕКСТ =====
+    function typeWriter(text, speed) {
+        const element = document.getElementById('typingMessage');
+        if (!element) return;
+        
+        let i = 0;
+        element.innerHTML = '';
+        element.style.borderRight = '3px solid #ff99aa';
+        
+        function type() {
+            if (i < text.length) {
+                element.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            } else {
+                element.style.borderRight = 'none';
+            }
+        }
+        type();
+    }
+    
+    
+    // ===== КОНФЕТТИ С НОВЫМИ ЦВЕТАМИ =====
+function createConfetti(count) {
+    // ТОЛЬКО красный, розовый, фиолетовый
+    const colors = [
+        '#ff0000', // красный
+        '#ff69b4', // розовый
+        '#ff1493', // ярко-розовый
+        '#ffb6c1', // светло-розовый
+        '#800080', // фиолетовый
+        '#8a2be2', // сине-фиолетовый
+        '#9370db'  // средне-фиолетовый
+    ];
+    
+    for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            
+            // Выбираем случайный цвет из нашего списка
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Делаем разную форму
+            if (Math.random() > 0.5) {
+                confetti.style.borderRadius = '0'; // квадратные
+                confetti.style.width = '8px';
+                confetti.style.height = '12px';
+            } else {
+                confetti.style.borderRadius = '50%'; // круглые
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+            }
+            
+            // Добавляем блёстки (маленький блеск)
+            if (Math.random() > 0.7) {
+                confetti.style.boxShadow = '0 0 10px gold';
+            }
+            
+            confetti.style.position = 'fixed';
+            confetti.style.top = '0px';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+            confetti.style.opacity = Math.random() + 0.4;
+            confetti.style.zIndex = '9999';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.remove();
+                }
+            }, 4000);
+        }, i * 30);
+    }
+}
+});
+
+</script>
+
+</body>
+</html>
